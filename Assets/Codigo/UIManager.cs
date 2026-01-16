@@ -16,6 +16,7 @@ public class UIManager : MonoBehaviour
     private int TimeMinutes;
 
     public Button RetryButton;
+    public Button MainButtonPause;
     public Button MainButton;
     public Button ContinueButton;
 
@@ -42,6 +43,20 @@ public class UIManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         });
+
+        
+        MainButton.onClick.AddListener(() =>
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+            Time.timeScale = 1f;
+        });
+        
+        MainButtonPause.onClick.AddListener(() =>
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+            Time.timeScale = 1f;
+        });
+
     }
 
     public void ShowWinScreen()
