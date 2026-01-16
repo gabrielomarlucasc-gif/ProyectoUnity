@@ -7,34 +7,57 @@ using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
-
+    // =========================
+    // INSTANCIA GLOBAL (SINGLETON)
+    // =========================
     public static UIManager instance;
 
-    public TextMeshProUGUI TimeCounterGameplay;
-    public TextMeshProUGUI TimeCounterWin;
-    private float TimeSeconds;
-    private int TimeMinutes;
+    // =========================
+    // CONTADOR DE TIEMPO
+    // =========================
+    public TextMeshProUGUI TimeCounterGameplay; // Texto durante el juego
+    public TextMeshProUGUI TimeCounterWin;      // Texto al ganar
 
-    public Button RetryButton;
-    public Button MainButtonPause;
-    public Button MainButton;
-    public Button ContinueButton;
+    private float TimeSeconds; // Segundos
+    private int TimeMinutes;  // Minutos
 
-    private bool Win;
-    public bool Pause;
-    public GameObject WinScreen;
-    public GameObject PauseScreen;
+    // =========================
+    // BOTONES
+    // =========================
+    public Button RetryButton;        // Botón de reintentar
+    public Button MainButtonPause;    // Botón de menú desde pausa
+    public Button MainButton;         // Botón de menú desde victoria
+    public Button ContinueButton;     // Botón de continuar
+
+    // =========================
+    // ESTADOS
+    // =========================
+    private bool Win;     // ¿Ya ganó?
+    public bool Pause;   // ¿Está en pausa?
+
+    // =========================
+    // PANTALLAS
+    // =========================
+    public GameObject WinScreen;     // Pantalla de victoria
+    public GameObject PauseScreen;   // Pantalla de pausa
 
     void Awake()
     {
+        // Guardar referencia global
         instance = this;
 
+        // =========================
+        // BOTÓN REINTENTAR
+        // =========================
         RetryButton.onClick.AddListener(() =>
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             Time.timeScale = 1f;
         });
 
+        // =========================
+        // BOTÓN CONTINUAR
+        // =========================
         ContinueButton.onClick.AddListener(() =>
         {
             PauseScreen.SetActive(false);
@@ -44,58 +67,69 @@ public class UIManager : MonoBehaviour
             Cursor.visible = false;
         });
 
-        
+        // =========================
+        // BOTÓN MENÚ (DESDE WIN)
+        // =========================
         MainButton.onClick.AddListener(() =>
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+            SceneManager.LoadScene(0);
             Time.timeScale = 1f;
         });
-        
+
+        // =========================
+        // BOTÓN MENÚ (DESDE PAUSA)
+        // =========================
         MainButtonPause.onClick.AddListener(() =>
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+            SceneManager.LoadScene(0);
             Time.timeScale = 1f;
         });
-
     }
 
+    // =========================
+    // MOSTRAR PANTALLA DE VICTORIA
+    // =========================
     public void ShowWinScreen()
     {
-            WinScreen.SetActive(true);
-            Win = true;
-            TimeCounterWin.text = " Tiempo Final " + TimeMinutes + " : " + Mathf.Ceil(TimeSeconds);
-            TimeCounterGameplay .gameObject.SetActive(false);
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+        WinScreen.SetActive(true);
+        Win = true;
+
+        TimeCounterWin.text = " Tiempo Final " + TimeMinutes + " : " + Mathf.Ceil(TimeSeconds);
+        TimeCounterGameplay.gameObject.SetActive(false);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
+    // =========================
+    // MOSTRAR PANTALLA DE PAUSA
+    // =========================
     public void ShowPauseScreen()
     {
-            PauseScreen.SetActive(true);
-            TimeCounterGameplay .gameObject.SetActive(false);
-            Pause = true;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+        PauseScreen.SetActive(true);
+        TimeCounterGameplay.gameObject.SetActive(false);
+        Pause = true;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     void Update()
     {
+        // =========================
+        // CONTADOR DE TIEMPO
+        // =========================
         if (!Win && !Pause)
         {
-             TimeSeconds += Time.deltaTime;
-        if (TimeSeconds >= 59)
-        {
-            TimeMinutes++;
-            TimeSeconds = 0;
-        }
-        TimeCounterGameplay.text = " Tiempo " + TimeMinutes + " : " + Mathf.Ceil(TimeSeconds);
-        
-        
-        }
+            TimeSeconds += Time.deltaTime;
 
-    
+            if (TimeSeconds >= 59)
+            {
+                TimeMinutes++;
+                TimeSeconds = 0;
+            }
+
+            TimeCounterGameplay.text = " Tiempo " + TimeMinutes + " : " + Mathf.Ceil(TimeSeconds);
+        }
     }
-
-    
-    // Aquí puedes agregar variables y métodos para gestionar la interfaz de usuario (UI)
 }

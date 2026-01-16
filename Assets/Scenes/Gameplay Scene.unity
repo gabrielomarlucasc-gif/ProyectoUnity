@@ -710,7 +710,8 @@ MonoBehaviour:
   TimeCounterGameplay: {fileID: 61542173}
   TimeCounterWin: {fileID: 1326628916}
   RetryButton: {fileID: 1336963431}
-  MainButton: {fileID: 0}
+  MainButtonPause: {fileID: 1336963431}
+  MainButton: {fileID: 2009650564}
   ContinueButton: {fileID: 1687797728}
   Pause: 0
   WinScreen: {fileID: 127281864}
@@ -2060,7 +2061,7 @@ GameObject:
   - component: {fileID: 1336963432}
   - component: {fileID: 1336963431}
   m_Layer: 5
-  m_Name: RetryButton
+  m_Name: MainMenuPauseButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
