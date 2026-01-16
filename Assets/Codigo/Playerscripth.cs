@@ -4,75 +4,105 @@ using System.Collections.Generic;
 
 public class Playerscript : MonoBehaviour
 {
-    // Movimiento
-    public float MinSpeed = 15f;
-    public float MaxSpeed = 20f;
-    private float speed;
+    // =========================
+    // MOVIMIENTO DEL JUGADOR
+    // =========================
+    public float MinSpeed = 15f;   // Velocidad normal
+    public float MaxSpeed = 20f;   // Velocidad al correr (Shift)
+    private float speed;           // Velocidad actual
 
-    // Salto
-    public float jumpForce = 2f;
-    public bool IsGrounded;
-    public bool Iswin;
+    // =========================
+    // SALTO
+    // =========================
+    public float jumpForce = 2f;   // Fuerza del salto
+    public bool IsGrounded;        // ¿Está tocando el suelo?
+    public bool Iswin;             // ¿Ya ganó?
 
-    // Cámara
-    public float Sensitivity = 2f;
-    public float limitX = 45f;
-    public Transform cam;
+    // =========================
+    // CÁMARA (MOUSE)
+    // =========================
+    public float Sensitivity = 2f; // Sensibilidad del mouse
+    public float limitX = 45f;     // Límite vertical de la cámara
+    public Transform cam;         // Referencia a la cámara
 
-    private float rotationX;
-    private float rotationY;
+    private float rotationX;      // Rotación vertical
+    private float rotationY;      // Rotación horizontal (no se usa mucho)
 
-    private Rigidbody rb;
+    private Rigidbody rb;         // Rigidbody del jugador
 
-    // Spawn point
-    public Transform spawnPoint;
+    // =========================
+    // SPAWN POINT
+    // =========================
+    public Transform spawnPoint;  // Punto donde reaparece si muere
 
     void Start()
     {
+        // Obtener el Rigidbody del jugador
         rb = GetComponent<Rigidbody>();
+
+        // Bloquear el mouse en el centro de la pantalla
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Iniciar la rotación de la cámara correctamente
+        rotationX = cam.localEulerAngles.x;
     }
 
     void Update()
     {
-        // Movimiento
+        // =========================
+        // MOVIMIENTO
+        // =========================
 
+        // Solo se mueve si no ganó y no está en pausa
         if (!Iswin && !UIManager.instance.Pause)
         {
-           float x = Input.GetAxis("Horizontal");
-        float y = Input.GetAxis("Vertical");
+            float x = Input.GetAxis("Horizontal"); // A y D
+            float y = Input.GetAxis("Vertical");   // W y S
 
-        speed = Input.GetKey(KeyCode.LeftShift) ? MaxSpeed : MinSpeed;
+            // Si presiona Shift corre, si no camina
+            speed = Input.GetKey(KeyCode.LeftShift) ? MaxSpeed : MinSpeed;
 
-        Vector3 move = new Vector3(x, 0, y) * speed * Time.deltaTime;
-        rb.MovePosition(rb.position + transform.TransformDirection(move));
+            Vector3 move = new Vector3(x, 0, y) * speed * Time.deltaTime;
+            rb.MovePosition(rb.position + transform.TransformDirection(move));
 
-        // Salto
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Jump();
+            // =========================
+            // SALTO
+            // =========================
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                Jump();
+            }
+
+            // =========================
+            // CÁMARA (MOUSE)
+            // =========================
+
+            float mouseX = Input.GetAxis("Mouse X") * Sensitivity * 100f * Time.deltaTime;
+            float mouseY = Input.GetAxis("Mouse Y") * Sensitivity * 100f * Time.deltaTime;
+
+            // Rotación vertical
+            rotationX -= mouseY;
+            rotationX = Mathf.Clamp(rotationX, -limitX, limitX);
+
+            cam.localRotation = Quaternion.Euler(rotationX, 0, 0);
+
+            // Rotación horizontal del jugador
+            transform.rotation *= Quaternion.Euler(0, mouseX, 0);
+
+            // =========================
+            // PAUSA
+            // =========================
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                UIManager.instance.ShowPauseScreen();
+            }
         }
-
-        // Cámara (mouse)
-        float mouseX = Input.GetAxis("Mouse X") * Sensitivity;
-        float mouseY = Input.GetAxis("Mouse Y") * Sensitivity;
-
-        rotationX -= mouseY;
-        rotationX = Mathf.Clamp(rotationX, -limitX, limitX);
-
-        cam.localRotation = Quaternion.Euler(rotationX, 0, 0);
-        transform.rotation *= Quaternion.Euler(0, mouseX, 0); 
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            UIManager.instance.ShowPauseScreen();
-
-
-        }
-        
     }
 
+    // =========================
+    // FUNCIÓN DE SALTO
+    // =========================
     void Jump()
     {
         if (IsGrounded)
@@ -81,18 +111,24 @@ public class Playerscript : MonoBehaviour
         }
     }
 
+    // =========================
+    // COLISIONES
+    // =========================
     void OnCollisionEnter(Collision collision)
     {
+        // Detectar suelo
         if (collision.gameObject.CompareTag("Ground"))
         {
             IsGrounded = true;
         }
 
+        // Zona de muerte → volver al spawn
         if (collision.gameObject.CompareTag("DeathZone"))
         {
             transform.position = spawnPoint.position;
         }
 
+        // Zona de victoria
         if (collision.gameObject.CompareTag("End") && !Iswin)
         {
             UIManager.instance.ShowWinScreen();
@@ -102,11 +138,10 @@ public class Playerscript : MonoBehaviour
 
     void OnCollisionExit(Collision collision)
     {
+        // Cuando deja de tocar el suelo
         if (collision.gameObject.CompareTag("Ground"))
         {
             IsGrounded = false;
         }
     }
-    }
 }
-
