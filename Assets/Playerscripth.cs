@@ -38,7 +38,7 @@ public class Playerscript : MonoBehaviour
     {
         // Movimiento
 
-        if (!Iswin)
+        if (!Iswin && !UIManager.instance.Pause)
         {
            float x = Input.GetAxis("Horizontal");
         float y = Input.GetAxis("Vertical");
@@ -63,6 +63,10 @@ public class Playerscript : MonoBehaviour
 
         cam.localRotation = Quaternion.Euler(rotationX, 0, 0);
         transform.rotation *= Quaternion.Euler(0, mouseX, 0); 
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            UIManager.instance.ShowPauseScreen();
 
 
         }
