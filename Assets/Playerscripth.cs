@@ -2,8 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-
-public class Playerscripth : MonoBehaviour
+public class Playerscript : MonoBehaviour
 {
     // Movimiento
     public float MinSpeed = 15f;
@@ -25,7 +24,7 @@ public class Playerscripth : MonoBehaviour
 
     private Rigidbody rb;
 
-    //spawn point
+    // Spawn point
     public Transform spawnPoint;
 
     void Start()
@@ -78,12 +77,12 @@ public class Playerscripth : MonoBehaviour
             IsGrounded = true;
         }
 
-        if (collision.gameObject.tag == "DeathZone")
+        if (collision.gameObject.CompareTag("DeathZone"))
         {
             transform.position = spawnPoint.position;
         }
 
-        if (collision.gameObject.tag == "End" && !Iswin )
+        if (collision.gameObject.CompareTag("End") && !Iswin)
         {
             UIManager.instance.ShowWinScreen();
             Iswin = true;
@@ -97,5 +96,5 @@ public class Playerscripth : MonoBehaviour
             IsGrounded = false;
         }
     }
+}
 
-    
