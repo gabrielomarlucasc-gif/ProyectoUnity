@@ -107,5 +107,6 @@ public class Playerscript : MonoBehaviour
             IsGrounded = false;
         }
     }
+    }
 }
 
