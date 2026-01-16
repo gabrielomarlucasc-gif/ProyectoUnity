@@ -37,7 +37,10 @@ public class Playerscript : MonoBehaviour
     void Update()
     {
         // Movimiento
-        float x = Input.GetAxis("Horizontal");
+
+        if (!Iswin)
+        {
+           float x = Input.GetAxis("Horizontal");
         float y = Input.GetAxis("Vertical");
 
         speed = Input.GetKey(KeyCode.LeftShift) ? MaxSpeed : MinSpeed;
@@ -59,7 +62,11 @@ public class Playerscript : MonoBehaviour
         rotationX = Mathf.Clamp(rotationX, -limitX, limitX);
 
         cam.localRotation = Quaternion.Euler(rotationX, 0, 0);
-        transform.rotation *= Quaternion.Euler(0, mouseX, 0);
+        transform.rotation *= Quaternion.Euler(0, mouseX, 0); 
+
+
+        }
+        
     }
 
     void Jump()

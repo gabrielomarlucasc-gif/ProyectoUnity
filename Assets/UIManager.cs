@@ -26,6 +26,8 @@ public class UIManager : MonoBehaviour
             Win = true;
             TimeCounterWin.text = " Tiempo Final " + TimeMinutes + " : " + Mathf.Ceil(TimeSeconds);
             TimeCounterGameplay .gameObject.SetActive(false);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
     }
 
     void Update()
