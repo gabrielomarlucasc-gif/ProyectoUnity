@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
 
     public Button RetryButton;
     public Button MainButton;
+    public Button ContinueButton;
 
     private bool Win;
     public bool Pause;
@@ -31,6 +32,15 @@ public class UIManager : MonoBehaviour
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
             Time.timeScale = 1f;
+        });
+
+        ContinueButton.onClick.AddListener(() =>
+        {
+            PauseScreen.SetActive(false);
+            TimeCounterGameplay.gameObject.SetActive(true);
+            Pause = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         });
     }
 
