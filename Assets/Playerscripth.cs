@@ -13,6 +13,7 @@ public class Playerscripth : MonoBehaviour
     // Salto
     public float jumpForce = 2f;
     public bool IsGrounded;
+    public bool Iswin;
 
     // Cámara
     public float Sensitivity = 2f;
@@ -20,6 +21,7 @@ public class Playerscripth : MonoBehaviour
     public Transform cam;
 
     private float rotationX;
+    private float rotationY;
 
     private Rigidbody rb;
 
@@ -80,6 +82,12 @@ public class Playerscripth : MonoBehaviour
         {
             transform.position = spawnPoint.position;
         }
+
+        if (collision.gameObject.tag == "End" && !Iswin )
+        {
+            UIManager.instance.ShowWinScreen();
+            Iswin = true;
+        }
     }
 
     void OnCollisionExit(Collision collision)
@@ -89,4 +97,5 @@ public class Playerscripth : MonoBehaviour
             IsGrounded = false;
         }
     }
-}
+
+    
