@@ -31,7 +31,8 @@ public class UIManager : MonoBehaviour
             TimeMinutes++;
             TimeSeconds = 0;
         }
-        TimeCounterGameplay.text = " Tiempo" + TimeMinutes + " : " + Mathf.ceil(TimeSeconds);
+        TimeCounterGameplay.text = " Tiempo " + TimeMinutes + " : " + Mathf.Ceil(TimeSeconds);
+
     }
 
     
